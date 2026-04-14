@@ -1,6 +1,5 @@
 escolha = 0
 # Função adicionar tarefa e escolha como uma variável acima, iniciando em 0
-# Faltando função 5 para fazer
 def adicionar_tarefa(tarefas,nome_tarefa):
     tarefa = {"nome": nome_tarefa, "completada": False}
     tarefas.append(tarefa)
@@ -10,10 +9,10 @@ def ver_tarefas(tarefas):
     print("\nLista de tarefas:")
     for i, tarefa in enumerate(tarefas,start=1):
         if tarefa['completada'] == False:
-            tarefa['completada'] = "Não"
+            esta_completa = "Não"
         elif tarefa['completada'] == True:
-            tarefa['completada'] = "Sim"
-        print(f'{i}. Nome da tarefa: {tarefa['nome']}. Completada? {tarefa['completada']}')
+            esta_completa = "Sim"
+        print(f'{i}. Nome da tarefa: {tarefa['nome']}. Completada? {esta_completa}')
 # Função para atualizar o nome das tarefas se necessário
 def atualizar_tarefa(tarefas,i,tarefa_atualizada):
         if i >= 1:
@@ -32,8 +31,13 @@ def verifica_tarefas(tarefas):
         return False
 def completar_tarefa(tarefas,indice):
     ajuste_indice = indice - 1
-    tarefas[ajuste_indice]['completado'] = True
-    print(f"Tarefa {ajuste_indice} marcado como concluído!")
+    tarefas[ajuste_indice]['completada'] = True
+    print(f"Tarefa {indice} marcado como concluído!")
+def deletar_tarefas_completadas(tarefas):
+    for tarefa in tarefas:
+        if tarefa["completada"] == True:
+            tarefas.remove(tarefa)
+    print("Tarefas completadas foram deletadas")
 
 
      
@@ -66,6 +70,8 @@ while escolha != 6:
     elif escolha == 4:
         ver_tarefas(tarefas)
         indice_tarefa = int(input("Digite o número da tarefa que deseja completar: "))
-        completar_tarefa(tarefas, indice_tarefa) 
+        completar_tarefa(tarefas, indice_tarefa)
+    elif escolha == 5:
+        deletar_tarefas_completadas(tarefas) 
     elif escolha == 6:
         print("Encerrando aplicativo...")
